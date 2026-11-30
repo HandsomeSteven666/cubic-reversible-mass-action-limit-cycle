@@ -1,0 +1,8 @@
+PASS: 10 complexes; 20 positive-rate reactions; every reaction reversible
+PASS: maximum complex degree 3; exact reconstruction of both cubic polynomials
+PASS: exact invariant-curve identity grad(h) dot F = K h
+PASS: exact positive-speed certificate A >= 867/796 > 0 on the closed disk
+PASS: independent elementary disk estimate A > 1/24
+PASS: div((b,c)/A) = N/A^2 with N <= -91/16 < 0 throughout the disk
+PASS: exact divergence/cofactor identities for the Floquet multiplier
+ALL EXACT CHECKS PASSED

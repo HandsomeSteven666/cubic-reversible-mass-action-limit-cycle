@@ -1,0 +1,409 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hmargin=23mm,vmargin=19mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A reversible cubic mass-action system with a circular limit cycle},
+pdfsubject={Explicit existence proof and exact certificates},pdfauthor={Xiuzhi Yang},
+ pdfkeywords={mass-action kinetics, weak reversibility, algebraic limit cycles, cubic systems}}
+\usepackage{enumitem}
+\setlist{nosep}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\W}{\mathbb W}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\diver}{div}
+\title{A reversible cubic mass-action system\protect\\with a circular limit cycle}
+\author{Xiuzhi Yang}
+\date{November 30, 2026 \\ \small Preprint (not peer reviewed)}
+
+\begin{document}
+\maketitle
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{0pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt minus 2pt}
+\vspace{-1.2em}
+\begin{abstract}
+An explicit two-species mass-action network with twenty reactions is
+constructed. Every reaction has its reverse, all rate constants are
+positive rational numbers, and every reactant and product complex has
+total stoichiometric degree at most three. The corresponding cubic
+polynomial vector field has the circle
+$(x-1)^2+(y-1)^2=1/4$ as a hyperbolic attracting limit cycle.
+The proof uses an exact invariant-curve identity, an elementary
+positivity bound on the closed disk, and Green's theorem to establish
+strict negativity of the logarithm of the transverse multiplier.
+Thus a cubic weakly reversible mass-action system can possess an
+algebraic limit cycle, giving $W^{(a)}(3)\geq1$ in the notation of
+Craciun and Erban.
+\end{abstract}
+
+\section{The existence question}
+
+For two chemical species $X$ and $Y$, a complex is an expression
+$iX+jY$ with $i,j\in\mathbb N_0$; the zero complex is denoted by
+$\varnothing$. A reaction
+\[
+ iX+jY\xrightarrow{k}pX+qY,
+ \qquad k>0,
+\]
+contributes
+\begin{equation}\label{eq:massaction}
+ kx^iy^j(p-i,\,q-j)
+\end{equation}
+to the concentration vector field. A network is \emph{reversible} if
+the reverse of every reaction is present, and \emph{weakly reversible}
+if each directed reaction belongs to a directed cycle. In particular,
+every reversible network is weakly reversible.
+
+Following Craciun and Erban~\cite[Sects.~2 and~6]{CE2025}, let $\W_3$ denote the
+class of planar mass-action systems admitting a weakly reversible
+realization in which every reactant and product complex has total
+degree at most three. Their construction establishes algebraic limit
+cycles in degree four and leaves open whether such a cycle can occur
+in $\W_3$. The result below gives an explicit affirmative answer to
+that existence question.
+
+An algebraic limit cycle means an isolated periodic orbit that is a
+closed component of the zero set of a polynomial. Write $W^{(a)}(3)$
+for the corresponding supremum of the number of algebraic limit cycles
+over systems in this class.
+
+\begin{theorem}\label{thm:main}
+There exists a reversible two-species mass-action network, with all
+reactant and product complexes of total degree at most three and all
+rate constants positive and rational, whose vector field has
+\begin{equation}\label{eq:circle}
+ \Gamma=\left\{(x,y)\in\R^2:
+ (x-1)^2+(y-1)^2=\frac14\right\}
+\end{equation}
+as a hyperbolic attracting limit cycle. In particular,
+\[
+ W^{(a)}(3)\geq1.
+\]
+\end{theorem}
+
+\section{The vector field and its reversible realization}
+
+Define
+\begin{align}
+ h(x,y)&=(x-1)^2+(y-1)^2-\frac14,\label{eq:h}\\
+ A(x,y)&=3x-3y-2x^2+\frac{11}{4}xy+2y^2,\label{eq:A}\\
+ b(x,y)&=\frac12-4x+5y,\qquad
+ c(x,y)=\frac12+5x-15y.\label{eq:bc}
+\end{align}
+Consider the polynomial system
+\begin{equation}\label{eq:factorfield}
+ \dot x=P=-Ah_y+hb,\qquad
+ \dot y=Q=Ah_x+hc.
+\end{equation}
+Every component has total degree at most three. Expanding gives
+\begin{align}
+ P={}&-4x^3+9x^2y-\frac{19}{2}xy^2+y^3
+       +\frac92x^2-\frac52xy+\frac12y^2\notag\\
+     &\hspace{2cm}-2x+\frac74y+\frac78,\label{eq:P}\\
+ Q={}&x^3-\frac{19}{2}x^2y+9xy^2-15y^3
+       +\frac12x^2+\frac{17}{2}xy+\frac{53}{2}y^2\notag\\
+     &\hspace{2cm}+\frac74x-\frac{85}{4}y+\frac78.\label{eq:Q}
+\end{align}
+
+\begin{proposition}\label{prop:network}
+The mass-action network in Table~\ref{tab:network} generates
+\eqref{eq:P}--\eqref{eq:Q} and is reversible. Consequently this
+vector field belongs to $\W_3$.
+\end{proposition}
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Reaction pair & Left-to-right rate & Right-to-left rate\\
+\midrule
+$\varnothing\rightleftharpoons Y$ & $7/8$ & $39/2$\\
+$\varnothing\rightleftharpoons X$ & $7/8$ & $1/4$\\
+$Y\rightleftharpoons X$ & $7/4$ & $7/4$\\
+$2Y\rightleftharpoons3Y$ & $27$ & $14$\\
+$2Y\rightleftharpoons X+Y$ & $1/2$ & $5/2$\\
+$3Y\rightleftharpoons X+2Y$ & $1$ & $19/2$\\
+$X+Y\rightleftharpoons X+2Y$ & $6$ & $1/2$\\
+$2X\rightleftharpoons2X+Y$ & $1/2$ & $1/2$\\
+$2X\rightleftharpoons3X$ & $9/2$ & $3$\\
+$2X+Y\rightleftharpoons3X$ & $9$ & $1$\\
+\bottomrule
+\end{tabular}
+\caption{A reversible realization with ten reaction pairs.
+Each row represents two distinct directed reactions.}
+\label{tab:network}
+\end{table}
+
+\begin{proof}
+Every rate in Table~\ref{tab:network} is strictly positive, and every
+listed complex has total degree at most three. Every reaction is
+paired with its reverse, so each directed edge lies on a directed
+cycle of length two. Summing the contributions~\eqref{eq:massaction}
+gives the coefficients in Table~\ref{tab:coefficients} of the
+appendix, which are exactly those of~\eqref{eq:P}--\eqref{eq:Q}.
+For example, the source $X+Y$ contributes
+\[
+ xy\left[\frac52(-1,1)+6(0,1)\right]
+ =xy\left(-\frac52,\frac{17}{2}\right).
+\]
+This also illustrates that the table specifies the vector field
+directly, without a realizability argument based only on coefficient
+signs.
+\end{proof}
+
+\begin{remark}
+Reversibility here is a property of the reaction graph. Forward and
+reverse rates are independently specified; detailed balance is not an
+assumption. All three linkage classes are reversible. The reaction
+vectors of $\varnothing\to X$ and $\varnothing\to Y$ span $\R^2$,
+so there is no one-dimensional stoichiometric restriction.
+\end{remark}
+
+\section{The invariant circle is a regular periodic orbit}
+
+Let $D$ be the closed disk bounded by $\Gamma$:
+\begin{equation}\label{eq:disk}
+ D=\left\{(x,y):(x-1)^2+(y-1)^2\leq\frac14\right\}.
+\end{equation}
+Both $D$ and $\Gamma$ lie in the strictly positive quadrant.
+
+\begin{lemma}\label{lem:positive}
+The polynomial $A$ is strictly positive on $D$. More precisely,
+\[
+ A(x,y)>\frac1{24}\qquad ((x,y)\in D).
+\]
+\end{lemma}
+
+\begin{proof}
+Set $u=x-1$ and $v=y-1$. Then
+\begin{equation}\label{eq:Acentered}
+ A=\frac{11}{4}+\frac74u+\frac{15}{4}v
+       -2u^2+\frac{11}{4}uv+2v^2.
+\end{equation}
+The Cauchy--Schwarz inequality and $u^2+v^2\leq1/4$ imply
+\[
+ \left|\frac74u+\frac{15}{4}v\right|
+ \leq\frac{\sqrt{274}}8.
+\]
+The symmetric matrix of the quadratic part of~\eqref{eq:Acentered}
+is
+\[
+ M=\begin{pmatrix}-2&11/8\\11/8&2\end{pmatrix},
+\]
+whose eigenvalues are $\pm\sqrt{377}/8$. Hence
+\[
+ -2u^2+\frac{11}{4}uv+2v^2\geq-\frac{\sqrt{377}}{32}.
+\]
+Combining the estimates and using
+$\sqrt{274}<50/3$ and $\sqrt{377}<20$ gives
+\[
+ A\geq\frac{11}{4}-\frac{\sqrt{274}}8
+                    -\frac{\sqrt{377}}{32}
+ >\frac{11}{4}-\frac{25}{12}-\frac58
+ =\frac1{24}.
+\]
+\end{proof}
+
+Taking the scalar product of~\eqref{eq:factorfield} with $\nabla h$
+yields the exact invariant-curve identity
+\begin{equation}\label{eq:cofactor}
+ h_xP+h_yQ=Kh,
+ \qquad K=h_xb+h_yc.
+\end{equation}
+In expanded form,
+\begin{equation}\label{eq:K}
+ K=-8x^2+20xy-x-30y^2+21y-2.
+\end{equation}
+Thus $\Gamma$ is invariant. Parameterize it by
+\begin{equation}\label{eq:param}
+ x=1+\frac12\cos\theta,\qquad
+ y=1+\frac12\sin\theta.
+\end{equation}
+On $\Gamma$, equation~\eqref{eq:factorfield} reduces to
+\[
+ (\dot x,\dot y)=2A(-v,u),\qquad \dot\theta=2A.
+\]
+Lemma~\ref{lem:positive} shows that the vector field is nowhere zero
+on $\Gamma$ and traverses it counterclockwise. Its period is the
+finite positive number
+\begin{equation}\label{eq:period}
+ T=\int_0^{2\pi}
+ \frac{\dd\theta}{2A(1+\tfrac12\cos\theta,\,1+\tfrac12\sin\theta)}.
+\end{equation}
+It remains to prove that this periodic orbit is isolated; invariance
+alone would not establish the limit-cycle property.
+
+\section{A strictly contracting transverse multiplier}
+
+Write $V=(b,c)$ and define
+\begin{equation}\label{eq:Ndefinition}
+ N=A\diver V-V\cdot\nabla A.
+\end{equation}
+Direct expansion gives
+\begin{equation}\label{eq:N}
+ N=\frac{33}{4}(x^2+y^2)-\frac{235}{8}x-\frac{51}{8}y.
+\end{equation}
+In the centered variables used above,
+\begin{equation}\label{eq:Ncentered}
+ N=\frac{33}{4}(u^2+v^2)-\frac{103}{8}u
+                 +\frac{81}{8}v-\frac{77}{4}.
+\end{equation}
+Since $u^2+v^2\leq1/4$ and $|u|,|v|\leq1/2$ throughout $D$,
+\begin{equation}\label{eq:Nnegative}
+ N\leq\frac{33}{16}+\frac{103+81}{16}-\frac{77}{4}
+   =-\frac{91}{16}<0.
+\end{equation}
+Together with Lemma~\ref{lem:positive}, this proves
+\begin{equation}\label{eq:Dulacdiv}
+ \diver\left(\frac VA\right)=\frac{N}{A^2}<0\qquad\text{on }D.
+\end{equation}
+This divergence concerns $V/A$, not the full vector field divided by
+$A$; its role is to evaluate the logarithm of the transverse multiplier.
+
+\begin{proposition}\label{prop:hyperbolic}
+The periodic orbit $\Gamma$ is hyperbolic and attracting.
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+ I=\int_0^T K(x(t),y(t))\dd t.
+\]
+On $\Gamma$, write $r=1/2$, so that $u=r\cos\theta$ and
+$v=r\sin\theta$. Since $K=2ub+2vc$ and
+$\dd t=\dd\theta/(2A)$, we have
+\begin{align}
+ I&=\int_0^{2\pi}\frac{ub+vc}{A}\dd\theta\notag\\
+  &=\oint_\Gamma\frac VA\cdot n\dd s
+   =\iint_D\diver\left(\frac VA\right)\dd x\dd y
+   =\iint_D\frac{N}{A^2}\dd x\dd y<0,\label{eq:flux}
+\end{align}
+where $n=(u,v)/r$ is the outward unit normal and
+$\dd s=r\dd\theta$. The divergence theorem applies because $A$ is
+positive on the compact disk and hence on an open neighborhood of it.
+Strict negativity follows from~\eqref{eq:Nnegative}.
+
+For completeness, $I$ is the logarithm of the transverse Floquet
+multiplier. The corresponding real Floquet exponent per unit time is
+$\lambda=I/T$.
+Let $F=(P,Q)$ and let
+$J=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$.
+Equation~\eqref{eq:factorfield} is $F=AJ\nabla h+hV$, so
+\[
+ \diver F=\nabla A\cdot J\nabla h+K+h\diver V.
+\]
+Along $\Gamma$, one has $h=0$ and $F=AJ\nabla h$, and therefore
+\[
+ \frac{\mathrm d}{\mathrm dt}\log A(x(t),y(t))
+ =\nabla A\cdot J\nabla h.
+\]
+As $A$ returns to its initial value after one period,
+\begin{equation}\label{eq:exponent}
+ \int_0^T\diver F(x(t),y(t))\dd t
+ =\int_0^TK(x(t),y(t))\dd t=I<0.
+\end{equation}
+The tangent variational solution of a regular periodic orbit gives
+one Floquet multiplier equal to $1$. Liouville's determinant formula
+then gives the other multiplier as
+\begin{equation}\label{eq:multiplier}
+ \mu=\exp\!\left(\int_0^T\diver F\dd t\right)=e^I,
+ \qquad 0<\mu<1.
+\end{equation}
+Equivalently, the local transverse return map has derivative $\mu$
+at its fixed point. Since this derivative is strictly smaller than
+$1$, the orbit is isolated and locally attracting, and its transverse
+multiplier is different from $1$. This establishes the claim.
+
+One can also obtain the same multiplier directly from the cofactor.
+On a short transverse section, $h$ is a smooth local coordinate.
+Near the periodic orbit, its value after a return is its initial value
+multiplied by the exponential of the integral of $K$ up to the local
+return time, by~\eqref{eq:cofactor}. As the starting point tends to the
+fixed point, the return time tends to $T$ and the integral tends to $I$.
+The derivative of the return map in this coordinate is therefore $e^I$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:network} supplies the required reversible
+realization. The circle $\Gamma$ is a regular periodic orbit by
+Section~3 and a hyperbolic attracting limit cycle by
+Proposition~\ref{prop:hyperbolic}. It is the complete real zero set
+of the quadratic polynomial $h$ and lies in the positive quadrant.
+It is consequently an algebraic limit cycle of a system in $\W_3$.
+\end{proof}
+
+\section*{Scope and reproducibility}
+The result concerns existence. It does not bound the number of limit
+cycles from above, assert uniqueness in the positive quadrant, or
+establish experimental realization with specified chemical species.
+
+Two companion scripts check the rational identities and bounds. One
+uses SymPy; the other uses only Python's standard library and reads
+the printed data from the LaTeX source. The scripts do not formalize
+the analytic arguments concerning periodicity and attraction.
+Generative AI assisted the search for the construction, preparation
+of the manuscript, and development of the checks.
+
+\appendix
+\section{Coefficient verification}
+
+Table~\ref{tab:coefficients} collects the reaction contributions from
+each source complex in Table~\ref{tab:network}.
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Source monomial & Coefficient in $P$ & Coefficient in $Q$\\
+\midrule
+$1$ & $7/8$ & $7/8$\\
+$x$ & $-2$ & $7/4$\\
+$y$ & $7/4$ & $-85/4$\\
+$x^2$ & $9/2$ & $1/2$\\
+$xy$ & $-5/2$ & $17/2$\\
+$y^2$ & $1/2$ & $53/2$\\
+$x^3$ & $-4$ & $1$\\
+$x^2y$ & $9$ & $-19/2$\\
+$xy^2$ & $-19/2$ & $9$\\
+$y^3$ & $1$ & $-15$\\
+\bottomrule
+\end{tabular}
+\caption{Exact coefficients from the mass-action reaction sum.}
+\label{tab:coefficients}
+\end{table}
+
+An alternative exact positivity certificate for
+Lemma~\ref{lem:positive} is the identity
+\begin{equation}\label{eq:Asos}
+ A=-3h+\left(u+\frac{11}{8}v+\frac78\right)^2
+       +\frac{199}{64}\left(v+\frac{43}{199}\right)^2
+       +\frac{867}{796},
+ \qquad u=x-1,\quad v=y-1.
+\end{equation}
+Since $h\leq0$ on $D$, this also supplies the stronger lower bound
+$A\geq867/796$ there. It can be checked simply by expanding the
+squares, independently of the spectral estimate in the main proof.
+
+\begin{thebibliography}{1}
+\bibitem{CE2025}
+G.~Craciun and R.~Erban,
+\emph{Planar chemical reaction systems with algebraic and non-algebraic
+limit cycles},
+Journal of Mathematical Biology \textbf{90}, article 64 (2025).
+\href{https://doi.org/10.1007/s00285-025-02221-0}{doi:10.1007/s00285-025-02221-0}.
+\end{thebibliography}
+\end{document}
