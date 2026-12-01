@@ -1,5 +1,7 @@
 # An Algebraic Limit Cycle in a Reversible Cubic Mass-Action System
 
+[Citable preprint on Zenodo (DOI: 10.5281/zenodo.24720812)](https://doi.org/10.5281/zenodo.24720812)
+
 **Xiuzhi Yang** · English preprint, version 2.0 · 1 December 2026
 
 [Paper (PDF)](cubic_reversible_limit_cycle.pdf) · [LaTeX source](cubic_reversible_limit_cycle.tex) · [Reproduction package](cubic_reversible_limit_cycle_support.zip)
