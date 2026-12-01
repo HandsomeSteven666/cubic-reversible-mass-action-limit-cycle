@@ -6,7 +6,7 @@
 \usepackage{booktabs,array}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={A reversible cubic mass-action system with a circular limit cycle},
+\hypersetup{pdftitle={An Algebraic Limit Cycle in a Reversible Cubic Mass-Action System},
 pdfsubject={Explicit existence proof and exact certificates},pdfauthor={Xiuzhi Yang},
  pdfkeywords={mass-action kinetics, weak reversibility, algebraic limit cycles, cubic systems}}
 \usepackage{enumitem}
@@ -22,9 +22,9 @@ pdfsubject={Explicit existence proof and exact certificates},pdfauthor={Xiuzhi Y
 \newcommand{\W}{\mathbb W}
 \newcommand{\dd}{\,\mathrm d}
 \DeclareMathOperator{\diver}{div}
-\title{A reversible cubic mass-action system\protect\\with a circular limit cycle}
+\title{An Algebraic Limit Cycle in a Reversible Cubic Mass-Action System}
 \author{Xiuzhi Yang}
-\date{November 30, 2026 \\ \small Preprint (not peer reviewed)}
+\date{December 1, 2026 \\ \small Preprint, version 2.0}
 
 \begin{document}
 \maketitle
@@ -34,19 +34,22 @@ pdfsubject={Explicit existence proof and exact certificates},pdfauthor={Xiuzhi Y
 \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 2pt}
 \vspace{-1.2em}
 \begin{abstract}
-An explicit two-species mass-action network with twenty reactions is
-constructed. Every reaction has its reverse, all rate constants are
-positive rational numbers, and every reactant and product complex has
-total stoichiometric degree at most three. The corresponding cubic
-polynomial vector field has the circle
-$(x-1)^2+(y-1)^2=1/4$ as a hyperbolic attracting limit cycle.
-The proof uses an exact invariant-curve identity, an elementary
-positivity bound on the closed disk, and Green's theorem to establish
-strict negativity of the logarithm of the transverse multiplier.
-Thus a cubic weakly reversible mass-action system can possess an
-algebraic limit cycle, giving $W^{(a)}(3)\geq1$ in the notation of
-Craciun and Erban.
+We construct a reversible mass-action system on two species whose cubic
+vector field has a hyperbolic attracting algebraic limit cycle. The ten
+complexes have total stoichiometric degree at most three and form one
+bidirected cycle, with positive rational rates. The periodic orbit is
+the circle $(x-1)^2+(y-1)^2=1/4$. An exact invariant-curve identity
+establishes invariance, an explicit positivity bound ensures regular
+motion, and Green's theorem gives a contracting transverse return
+map. The construction answers the cubic existence question of Craciun
+and Erban, giving $W^{(a)}(3)\geq1$. For this vector field, ten reversible
+reaction pairs are necessary and sufficient under the same degree
+bound. The exhibited circle is the only periodic orbit wholly
+contained in the disk of radius $39/50$ about $(1,1)$.
 \end{abstract}
+
+\noindent\textbf{Keywords:} Mass-action kinetics; weak reversibility;
+algebraic limit cycles; cubic vector fields.
 
 \section{The existence question}
 
@@ -69,9 +72,8 @@ every reversible network is weakly reversible.
 Following Craciun and Erban~\cite[Sects.~2 and~6]{CE2025}, let $\W_3$ denote the
 class of planar mass-action systems admitting a weakly reversible
 realization in which every reactant and product complex has total
-degree at most three. Their construction establishes algebraic limit
-cycles in degree four and leaves open whether such a cycle can occur
-in $\W_3$. The result below gives an explicit affirmative answer to
+degree at most three. They construct algebraic limit cycles in degree four and ask whether
+one can occur in $\W_3$. The result below gives an explicit affirmative answer to
 that existence question.
 
 An algebraic limit cycle means an isolated periodic orbit that is a
@@ -82,7 +84,8 @@ over systems in this class.
 \begin{theorem}\label{thm:main}
 There exists a reversible two-species mass-action network, with all
 reactant and product complexes of total degree at most three and all
-rate constants positive and rational, whose vector field has
+rate constants positive and rational, whose reaction graph is a single
+bidirected cycle on ten complexes and whose vector field has
 \begin{equation}\label{eq:circle}
  \Gamma=\left\{(x,y)\in\R^2:
  (x-1)^2+(y-1)^2=\frac14\right\}
@@ -120,30 +123,32 @@ Every component has total degree at most three. Expanding gives
 \begin{proposition}\label{prop:network}
 The mass-action network in Table~\ref{tab:network} generates
 \eqref{eq:P}--\eqref{eq:Q} and is reversible. Consequently this
-vector field belongs to $\W_3$.
+vector field belongs to $\W_3$. The graph has one linkage class,
+and no reversible two-species realization of this vector field with
+complex degree at most three uses fewer than ten reaction pairs.
 \end{proposition}
 
-\begin{table}[htbp]
+\begin{table}[!ht]
 \centering
 \renewcommand{\arraystretch}{1.18}
 \begin{tabular}{@{}lcc@{}}
 \toprule
 Reaction pair & Left-to-right rate & Right-to-left rate\\
 \midrule
-$\varnothing\rightleftharpoons Y$ & $7/8$ & $39/2$\\
-$\varnothing\rightleftharpoons X$ & $7/8$ & $1/4$\\
-$Y\rightleftharpoons X$ & $7/4$ & $7/4$\\
-$2Y\rightleftharpoons3Y$ & $27$ & $14$\\
-$2Y\rightleftharpoons X+Y$ & $1/2$ & $5/2$\\
+$\varnothing\rightleftharpoons X$ & $7/8$ & $15/4$\\
+$X\rightleftharpoons 2X+Y$ & $7/4$ & $1/4$\\
+$2X+Y\rightleftharpoons 3X$ & $37/4$ & $1$\\
+$3X\rightleftharpoons 2X$ & $3$ & $5$\\
+$2X\rightleftharpoons 2Y$ & $1/4$ & $1/4$\\
+$2Y\rightleftharpoons 3Y$ & $27$ & $14$\\
 $3Y\rightleftharpoons X+2Y$ & $1$ & $19/2$\\
-$X+Y\rightleftharpoons X+2Y$ & $6$ & $1/2$\\
-$2X\rightleftharpoons2X+Y$ & $1/2$ & $1/2$\\
-$2X\rightleftharpoons3X$ & $9/2$ & $3$\\
-$2X+Y\rightleftharpoons3X$ & $9$ & $1$\\
+$X+2Y\rightleftharpoons X+Y$ & $1/2$ & $17/2$\\
+$X+Y\rightleftharpoons Y$ & $5/2$ & $7/4$\\
+$Y\rightleftharpoons \varnothing$ & $85/4$ & $7/8$\\
 \bottomrule
 \end{tabular}
-\caption{A reversible realization with ten reaction pairs.
-Each row represents two distinct directed reactions.}
+\caption{The connected realization. In table order, the ten pairs trace
+a cycle through all complexes. Each row represents two directed reactions.}
 \label{tab:network}
 \end{table}
 
@@ -156,23 +161,47 @@ gives the coefficients in Table~\ref{tab:coefficients} of the
 appendix, which are exactly those of~\eqref{eq:P}--\eqref{eq:Q}.
 For example, the source $X+Y$ contributes
 \[
- xy\left[\frac52(-1,1)+6(0,1)\right]
+ xy\left[\frac52(-1,0)+\frac{17}{2}(0,1)\right]
  =xy\left(-\frac52,\frac{17}{2}\right).
 \]
-This also illustrates that the table specifies the vector field
-directly, without a realizability argument based only on coefficient
-signs.
+The pairs listed in order form an undirected cycle through every
+complex, so the bidirected graph is strongly connected.
+
+For the lower bound, all ten coefficient vectors in
+Table~\ref{tab:coefficients} are nonzero. Each corresponding source
+complex is therefore present in any realization of the field.
+Every allowed complex has integer coordinates in $[0,3]^2$, so
+each coordinate of a reaction displacement has absolute value at
+most $3$. At a source with only one neighbor, the net coefficient
+vector must be a positive multiple of that single displacement.
+For the nine nonzero complexes, multiply the coefficient vectors by
+$8$ and divide each integer pair by the gcd of the absolute entries.
+The resulting primitive directions, in table order after the constant
+term, are
+\[
+ (-8,7),\ (7,-85),\ (9,1),\ (-5,17),\ (1,53),\ 
+ (-4,1),\ (18,-19),\ (-19,18),\ (1,-15).
+\]
+Each has some component of absolute value greater than $3$. No allowed
+nonzero displacement can be parallel to one of these directions:
+an integer vector parallel to a primitive integer vector is an
+integer multiple of it. Thus each of these nine vertices has degree
+at least two in the undirected reaction graph. The zero complex has
+degree at least one, so the sum of degrees is at least $19$.
+Each reversible pair contributes two to this sum, hence at least
+ten pairs are required. The table attains the lower bound.
 \end{proof}
 
 \begin{remark}
 Reversibility here is a property of the reaction graph. Forward and
 reverse rates are independently specified; detailed balance is not an
-assumption. All three linkage classes are reversible. The reaction
+assumption. The sole linkage class is reversible. The reaction
 vectors of $\varnothing\to X$ and $\varnothing\to Y$ span $\R^2$,
 so there is no one-dimensional stoichiometric restriction.
 \end{remark}
 
 \section{The invariant circle is a regular periodic orbit}
+\label{sec:periodicity}
 
 Let $D$ be the closed disk bounded by $\Gamma$:
 \begin{equation}\label{eq:disk}
@@ -339,31 +368,36 @@ The derivative of the return map in this coordinate is therefore $e^I$.
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 Proposition~\ref{prop:network} supplies the required reversible
 realization. The circle $\Gamma$ is a regular periodic orbit by
-Section~3 and a hyperbolic attracting limit cycle by
+Section~\ref{sec:periodicity} and a hyperbolic attracting limit cycle by
 Proposition~\ref{prop:hyperbolic}. It is the complete real zero set
 of the quadratic polynomial $h$ and lies in the positive quadrant.
 It is consequently an algebraic limit cycle of a system in $\W_3$.
 \end{proof}
 
 \section*{Scope and reproducibility}
-The result concerns existence. It does not bound the number of limit
-cycles from above, assert uniqueness in the positive quadrant, or
+The main result concerns existence. It does not bound the number of limit
+cycles from above across the class, assert uniqueness in the entire positive quadrant, or
 establish experimental realization with specified chemical species.
+The ten-pair minimum is for the displayed vector field, not for all
+cubic fields with an algebraic limit cycle.
 
 Two companion scripts check the rational identities and bounds. One
 uses SymPy; the other uses only Python's standard library and reads
 the printed data from the LaTeX source. The scripts do not formalize
 the analytic arguments concerning periodicity and attraction.
-Generative AI assisted the search for the construction, preparation
-of the manuscript, and development of the checks.
+\paragraph{Disclosure.}
+ChatGPT assisted the derivations, search for the construction,
+preparation of the manuscript, and development of the verification
+checks. This preprint has not been peer reviewed.
 
+\clearpage
 \appendix
 \section{Coefficient verification}
 
 Table~\ref{tab:coefficients} collects the reaction contributions from
 each source complex in Table~\ref{tab:network}.
 
-\begin{table}[htbp]
+\begin{table}[!ht]
 \centering
 \renewcommand{\arraystretch}{1.1}
 \begin{tabular}{@{}ccc@{}}
@@ -397,6 +431,43 @@ Lemma~\ref{lem:positive} is the identity
 Since $h\leq0$ on $D$, this also supplies the stronger lower bound
 $A\geq867/796$ there. It can be checked simply by expanding the
 squares, independently of the spectral estimate in the main proof.
+
+\section{Uniqueness in a larger disk}
+
+\begin{proposition}
+The circle $\Gamma$ is the only periodic orbit wholly contained in
+the closed disk $D_* = \{(x,y):(x-1)^2+(y-1)^2\leq(39/50)^2\}$.
+\end{proposition}
+
+\begin{proof}
+Put $R=39/50$. The certificate~\eqref{eq:Asos} implies
+$A\geq867/796-3(R^2-1/4)>0$ on $D_*$. By~\eqref{eq:Ncentered}
+and $\sqrt{103^2+81^2}<132$,
+\[
+ N\leq (33/4)R^2+(132/8)R-77/4<0.
+\]
+Consequently $\diver(V/A)<0$ throughout $D_*$. Off $\Gamma$ the
+smooth multiplier $1/(Ah)$ gives
+\[
+ \frac{F}{Ah}=\frac{J\nabla h}{h}+\frac{V}{A},
+ \qquad \diver\left(\frac{F}{Ah}\right)=\diver(V/A)<0.
+\]
+The divergence of the first summand is zero: $J\nabla h$ is
+divergence-free and orthogonal to $\nabla h$.
+
+Any other periodic orbit disjoint from $\Gamma$ is a simple closed
+curve. Its enclosed region lies in the convex disk $D_*$. If the
+region does not contain $\Gamma$, it is disjoint from $\Gamma$ and
+the divergence theorem gives a contradiction: the flux of $F/(Ah)$
+through the orbit is zero but its enclosed divergence is negative.
+If the region contains $\Gamma$, remove the concentric disk
+bounded by $h=\varepsilon$ for sufficiently small $\varepsilon>0$.
+On the resulting annulus the divergence is negative and the outer
+flux is zero. The first summand is tangent to the inner circle, so
+the inner outward flux for the annulus is the negative of the
+flux of $V/A$ out of the removed disk. This is strictly positive,
+again contradicting the divergence theorem.
+\end{proof}
 
 \begin{thebibliography}{1}
 \bibitem{CE2025}
